@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h2>Student Registration Form</h2>
+
+        <form id="registrationForm">
+
+            <div class="form-group">
+                <label>First Name *</label>
+                <input type="text" id="firstName" required>
+                <small class="error"></small>
+            </div>
+
+            <div class="form-group">
+                <label>Middle Name</label>
+                <input type="text" id="middleName">
+                <small class="error"></small>
+            </div>
+
+            <div class="form-group">
+                <label>Last Name *</label>
+                <input type="text" id="lastName" required>
+                <small class="error"></small>
+            </div>
+
+            <div class="form-group">
+                <label>Course *</label>
+                <select id="course" required>
+                    <option value="">Select Course</option>
+                    <option>BS Computer Science</option>
+                    <option>BS Information Technology</option>
+                    <option>BS Information Systems</option>
+                </select>
+                <small class="error"></small>
+            </div>
+
+            <div class="form-group">
+                <label>Password *</label>
+                <input type="password" id="password" required>
+                <div id="strengthMeter" style="height: 5px; width: 0%; transition: 0.3s; margin-top: 5px; border-radius: 3px;"></div>
+                <small id="strengthText" style="font-size: 12px; font-weight: bold; display: block; margin-top: 2px;"></small>
+                <small class="error"></small>
+            </div>
+
+            <div class="form-group">
+                <label>Gender *</label>
+                <div>
+                    <input type="radio" name="gender" value="Male"> Male
+                    <input type="radio" name="gender" value="Female"> Female
+                </div>
+                <small class="error"></small>
+            </div>
+
+            <div class="form-group">
+                <input type="checkbox" id="terms">
+                <label>I accept <span id="termsLink" style="color: #007BFF; cursor: pointer; text-decoration: underline;">Terms & Conditions</span> *</label>
+                <div id="termsBox" style="display: none; background: #f8f9fa; border: 1px solid #ccc; padding: 10px; margin-top: 10px; font-size: 12px; border-radius: 4px; max-height: 80px; overflow-y: auto;">
+                    <strong>University Terms & Conditions:</strong><br>
+                    1. You agree that all information provided is accurate and truthful.<br>
+                    2. You agree to abide by the rules of Laguna State Polytechnic University.<br>
+                    3. Your data will be handled securely following the Data Privacy Act.
+                </div>
+                <small class="error"></small>
+            </div>
+
+            <button type="submit">Register</button>
+
+        </form>
+    </div>
+
+    <div id="reviewModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h3>Review Your Information</h3>
+            <p><strong>Name:</strong> <span id="reviewName"></span></p>
+            <p><strong>Course:</strong> <span id="reviewCourse"></span></p>
+            <p><strong>Gender:</strong> <span id="reviewGender"></span></p>
+            
+            <div class="modal-actions" style="display: flex; gap: 15px; margin-top: 25px;">
+                <button type="button" id="editBtn" style="background: #6c757d;">Edit Information</button>
+                <button type="button" id="confirmBtn">Confirm & Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="successModal" class="modal" style="display: none;">
+        <div class="modal-content text-center">
+            <div class="success-icon">✓</div>
+            <h3>Registration Successful!</h3>
+            <p>Welcome aboard! Your information has been securely saved.</p>
+            <button type="button" id="closeSuccessBtn">Awesome!</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

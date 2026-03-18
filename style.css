@@ -1,0 +1,281 @@
+/* =========================================
+   Global Styles & Reset
+   ========================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    /* Adding the background image of a modern library/campus */
+    background: url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+}
+
+/* =========================================
+   Main Form Container (Glass Effect)
+   ========================================= */
+.container {
+    /* Semi-transparent white background for the glass effect */
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px); /* Blurs the background behind the form */
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 500px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #1a252f;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+/* =========================================
+   Form Inputs & Labels
+   ========================================= */
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    color: #444;
+}
+
+input[type="text"],
+input[type="password"],
+select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    font-size: 15px;
+    background-color: #f4f8fc; /* Very light blue tint */
+    transition: all 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+select:focus {
+    border-color: #007BFF;
+    outline: none;
+    background-color: #ffffff;
+    box-shadow: 0 0 8px rgba(0, 123, 255, 0.3);
+}
+
+/* Radio Buttons & Checkboxes */
+.form-group div {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 5px;
+}
+
+input[type="radio"], 
+input[type="checkbox"] {
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+input[type="checkbox"] + label {
+    display: inline;
+    vertical-align: middle;
+    font-weight: normal;
+}
+
+/* Terms Box */
+#termsBox {
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* Error Messages */
+.error {
+    color: #d9534f;
+    font-size: 12px;
+    margin-top: 5px;
+    display: block;
+    min-height: 15px;
+}
+
+/* =========================================
+   Buttons
+   ========================================= */
+button[type="submit"] {
+    width: 100%;
+    padding: 14px;
+    /* Blue to Green modern gradient */
+    background: linear-gradient(135deg, #007BFF, #20c997);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 15px;
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3);
+}
+
+button[type="submit"]:hover {
+    background: linear-gradient(135deg, #0056b3, #1aa179);
+    box-shadow: 0 6px 15px rgba(0, 123, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* =========================================
+   Modals (Pop-ups)
+   ========================================= */
+.modal {
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); 
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(4px); 
+}
+
+.modal-content {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 35px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 420px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    animation: modalFadeIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Bouncy reveal */
+}
+
+.modal-content h3 {
+    margin-bottom: 20px;
+    color: #2c3e50;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+/* Success Modal Specifics */
+.text-center {
+    text-align: center;
+}
+
+.success-icon {
+    font-size: 35px;
+    color: white;
+    background: linear-gradient(135deg, #28a745, #20c997);
+    border-radius: 50%;
+    width: 70px;
+    height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 20px auto;
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+}
+
+#closeSuccessBtn, #confirmBtn {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    margin-top: 15px;
+}
+
+#editBtn {
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =========================================
+   Review Modal Specific Fixes
+   ========================================= */
+.modal-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px !important;
+    width: 100%;
+}
+
+.modal-actions button {
+    margin-top: 0 !important; /* Removes the uneven margin */
+    padding: 12px;
+    font-size: 15px;
+    border-radius: 8px;
+    width: 50%; /* Makes both buttons perfectly equal */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#editBtn {
+    background: #6c757d !important;
+    color: #ffffff !important; /* Fixes the black text issue */
+    box-shadow: 0 4px 10px rgba(108, 117, 125, 0.3);
+}
+
+#editBtn:hover {
+    background: #5a6268 !important;
+    box-shadow: 0 6px 15px rgba(108, 117, 125, 0.4);
+    transform: translateY(-2px);
+}
+
+#confirmBtn {
+    background: linear-gradient(135deg, #28a745, #20c997) !important;
+    box-shadow: 0 4px 10px rgba(40, 167, 69, 0.3);
+}
+
+.modal-content p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #444;
+}
+
+.modal-content strong {
+    color: #1a252f;
+    display: inline-block;
+    width: 70px; /* Aligns the colons perfectly */
+}
